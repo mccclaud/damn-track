@@ -178,7 +178,8 @@ function render(t){
   if(postnl && t.track_trace){
     const a = document.createElement("a");
     a.className="ttlink"; a.target="_blank"; a.rel="noopener";
-    a.href = "https://postnl.nl/tracktrace/?B=" + encodeURIComponent(t.track_trace);
+    const pc = (t.postcode||"").replace(/\s/g,"").toUpperCase();
+    a.href = "https://tracking.postnl.nl/track-and-trace/" + encodeURIComponent(t.track_trace) + "-NL-" + encodeURIComponent(pc);
     a.textContent = t.track_trace;
     box.appendChild(veld("Track & trace", "", {html:a}));
   }
